@@ -93,10 +93,11 @@ object SackUtil {
 		var foundRemoved = false
 
 		fun updateFromCleanText(cleanedText: String) {
-			cleanedText.split("\n").forEach { line ->
+			cleanedText.split("\n").forEach { rawLine ->
+				val line = rawLine.removeSuffix("\r")
 				changePattern.useMatch(line) {
 					val amount = parseShortNumber(group("amount")).toLong()
-					val itemName = group("itemName")
+					val itemName = group("itemName").trim()
 					val itemId = ItemNameLookup.guessItemByName(itemName, false)
 					updates.add(SackUpdate(itemId, itemName, amount))
 				}
@@ -105,15 +106,22 @@ object SackUtil {
 
 		fun updateFromHoverText(text: Component) {
 			text.siblings.forEach(::updateFromHoverText)
-			val hoverText = (text.style.hoverEvent as? HoverEvent.ShowText)?.value ?: return
+			val hoverText = (text.style.hoverEvent as? HoverEvent.ShowText)?.value ?: run {
+   			 println("SACK DEBUG: aucun hover sur ${text.unformattedString}")
+  			  return
+			}
+			println("SACK DEBUG: hover = ${hoverText.unformattedString.replace("\n", "\\n")}")
 			val cleanedText = hoverText.unformattedString
-			if (cleanedText.startsWith("Added items:\n")) {
+			println("SACK DEBUG: début brut = ${cleanedText.take(20).map { it.code }}")
+			println("SACK DEBUG: startsWith Added = ${cleanedText.startsWith("Added items:\n")}, foundAdded = $foundAdded, début = '${cleanedText.take(30).replace("\n", "\\n")}'")
+			if (cleanedText.startsWith("Added items:")) {
 				if (!foundAdded) {
 					updateFromCleanText(cleanedText)
 					foundAdded = true
 				}
 			}
-			if (cleanedText.startsWith("Removed items:\n")) {
+			println("SACK DEBUG: startsWith Removed = ${cleanedText.startsWith("Removed items:\n")}, foundRemoved = $foundRemoved")
+			if (cleanedText.startsWith("Removed items:")) {
 				if (!foundRemoved) {
 					updateFromCleanText(cleanedText)
 					foundRemoved = true

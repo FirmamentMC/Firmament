@@ -215,7 +215,7 @@ dependencies {
 	// Fabric dependencies
 	implementation(libs.fabric.loader)
 	implementation(libs.fabric.kotlin)
-	implementation(libs.moulconfig)
+	implementation(files("libs/modern-26.3-4.8.0.jar"))
 	implementation(libs.manninghamMills)
 	implementation(libs.basicMath)
 	implementation(apiSourceSet.output)
@@ -243,7 +243,7 @@ dependencies {
 	implementation("com.google.auto.service:auto-service-annotations:1.1.1")
 	ksp("dev.zacsweers.autoservice:auto-service-ksp:1.2.0")
 	include(libs.manninghamMills)
-	shadowMe(libs.moulconfig)
+	shadowMe(files("libs/modern-26.3-4.8.0.jar"))
 
 	annotationProcessor(libs.mixinextras)
 	implementation(libs.mixinextras)
@@ -274,7 +274,7 @@ dependencies {
 	// Dev environment preinstalled mods
 	runtimeOnly(libs.devauth)
 	runtimeOnly(libs.modmenu)
-	runtimeOnly(libs.noChatRestrictions)
+	// runtimeOnly(libs.noChatRestrictions)
 
 	testImplementation("net.fabricmc:fabric-loader-junit:${libs.versions.fabric.loader.get()}")
 	testAgent(files(tasks.getByPath(":testagent:jar")))

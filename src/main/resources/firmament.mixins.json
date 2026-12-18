@@ -1,13 +1,9 @@
 {
-	"required": true,
-	"plugin": "moe.nea.firmament.init.MixinPlugin",
-	"package": "moe.nea.firmament.mixins",
-	"compatibilityLevel": "JAVA_21",
-	"refmap": "Firmament-refmap.json",
-	"mixinextras": {
-		"minVersion": "0.5.0"
-	},
-	"injectors": {
-		"defaultRequire": 1
-	}
+    "required": true,
+    "plugin": "moe.nea.firmament.init.MixinPlugin",
+    "package": "moe.nea.firmament.mixins",
+    "compatibilityLevel": "JAVA_21",
+    "mixinextras": {
+        "minVersion": "0.5.0"
+    }
 }

@@ -2,11 +2,11 @@ package moe.nea.firmament.util.render;
 
 import java.util.Optional;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BindGroupLayout;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 
 import moe.nea.firmament.Firmament;
@@ -45,12 +45,14 @@ public class CustomRenderPipelines {
 		.withVertexBinding(0, CustomVertexFormats.POSITION_TEX_COLOR_RADIUS)
 		.withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
 		.build();
-	public static final RenderPipeline PARALLAX_CAPE = RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
-		.withLocation(Firmament.identifier("parallax_cape"))
-		.withFragmentShader(Firmament.identifier("cape/parallax"))
-		.withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER1_SAMPLER2)
-		.withBindGroupLayout(CustomBindGroupLayouts.ANIMATION_DATA)
-		.build();
+	public static final RenderPipeline PARALLAX_CAPE = RenderPipelines.register(
+    	RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
+        .withLocation(Firmament.identifier("parallax_cape"))
+        .withFragmentShader(Firmament.identifier("cape/parallax"))
+        .withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER1_SAMPLER2)
+        .withBindGroupLayout(CustomBindGroupLayouts.ANIMATION_DATA)
+        .build()
+);
 	public static final RenderPipeline OMNIPRESENT_LINES = RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
 		.withLocation(Firmament.identifier("omnipresent_lines"))
 		.withDepthStencilState(Optional.empty())
