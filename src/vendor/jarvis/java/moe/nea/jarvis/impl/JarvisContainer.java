@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Unmodifiable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,8 +26,8 @@ import java.util.stream.Stream;
 public class JarvisContainer extends Jarvis {
     public List<JarvisPlugin> plugins = new ArrayList<>();
     public LoaderSupport loaderSupport;
-    public KeyMapping hudKeyBinding = new KeyMapping("key.jarvis.open-gui-editor", InputConstants.Type.KEYSYM,
-        GLFW.GLFW_KEY_RIGHT_SHIFT, new KeyMapping.Category(Identifier.fromNamespaceAndPath("jarvis", "keys")));
+    public KeyMapping hudKeyBinding = new KeyMapping("key.jarvis.open-gui-editor", InputConstants.Type.KEYBOARD,
+        InputConstants.KEY_RSHIFT, new KeyMapping.Category(Identifier.fromNamespaceAndPath("jarvis", "keys")));
 
     public LoaderSupport getLoaderSupport() {
         return loaderSupport;
@@ -91,12 +90,12 @@ public class JarvisContainer extends Jarvis {
         dispatcher.register(LiteralArgumentBuilder.<S>literal("jarvis")
             .then(LiteralArgumentBuilder.<S>literal("gui")
                 .executes(context -> {
-                    Minecraft.getInstance().submit(() -> Minecraft.getInstance().setScreen(this.getHudEditor(null)));
+                    Minecraft.getInstance().submit(() -> Minecraft.getInstance().gui.setScreen(this.getHudEditor(null)));
                     return 0;
                 }))
             .then(LiteralArgumentBuilder.<S>literal("options")
                 .executes(context -> {
-                    Minecraft.getInstance().submit(() -> Minecraft.getInstance().setScreen(
+                    Minecraft.getInstance().submit(() -> Minecraft.getInstance().gui.setScreen(
                         new JarvisConfigSearch(this, null, getAllPlugins().flatMap(it -> it.getAllConfigOptions().stream()
                             .map(opt -> new ConfigOptionWithCustody(it, opt))).collect(Collectors.toList()))));
                     return 0;
@@ -110,6 +109,6 @@ public class JarvisContainer extends Jarvis {
     }
 
     public void hudKeyBindingPressed() {
-        Minecraft.getInstance().submit(() -> Minecraft.getInstance().setScreen(this.getHudEditor(null)));
+        Minecraft.getInstance().submit(() -> Minecraft.getInstance().gui.setScreen(this.getHudEditor(null)));
     }
 }

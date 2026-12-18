@@ -1,5 +1,7 @@
 package moe.nea.firmament.util.mc
 
+import net.minecraft.server.MinecraftServer
+import net.minecraft.server.level.ServerLevel
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
@@ -16,26 +18,18 @@ fun FabricClientCommandSource.asFakeServer(): CommandSourceStack {
 				source.player.sendSystemMessage(message)
 			}
 
-			override fun acceptsSuccess(): Boolean {
-				return true
-			}
+			override fun acceptsSuccess(): Boolean = true
 
-			override fun acceptsFailure(): Boolean {
-				return true
-			}
+			override fun acceptsFailure(): Boolean = true
 
-			override fun shouldInformAdmins(): Boolean {
-				return true
-			}
+			override fun shouldInformAdmins(): Boolean = true
 		},
 		source.position,
 		source.rotation,
-		smuggleNull(),
+		smuggleNull<ServerLevel>(),
 		PermissionSet.NO_PERMISSIONS,
-		"FakeServerCommandSource",
 		Component.literal("FakeServerCommandSource"),
-		smuggleNull(),
-		source.player
+		smuggleNull<MinecraftServer>()
 	)
 }
 

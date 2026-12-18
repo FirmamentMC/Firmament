@@ -15,8 +15,8 @@ object FirmamentKeyBindings {
 	fun registerKeyBinding(name: String, config: ManagedOption<SavedKeyBinding>) {
 		val vanillaKeyBinding = KeyMapping(
 			name,
-			InputConstants.Type.KEYSYM,
-			-1,
+			InputConstants.Type.KEYBOARD,
+			InputConstants.UNKNOWN.value,
 			cats.computeIfAbsent(config.element.category) {
 				KeyMapping.Category.register(Firmament.identifier(it.name.lowercase()))
 			}

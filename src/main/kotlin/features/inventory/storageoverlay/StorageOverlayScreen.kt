@@ -22,6 +22,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
+import com.mojang.blaze3d.platform.InputConstants
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.inventory.Slot
 import net.minecraft.network.chat.Component
@@ -358,7 +359,7 @@ class StorageOverlayScreen : Screen(Component.literal("")) {
 		if (getScrollPanelInner().contains(mouseX, mouseY)) {
 			val data = StorageOverlay.Data.data
 			layoutedForEach(data) { rect, page, _ ->
-				if (rect.contains(mouseX, mouseY) && activePage != page && click.button() == 0) {
+				if (rect.contains(mouseX, mouseY) && activePage != page && click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 					page.navigateTo()
 					return true
 				}
@@ -402,7 +403,7 @@ class StorageOverlayScreen : Screen(Component.literal("")) {
 				controlComponent,
 				measurements.controlX, measurements.controlY,
 				CONTROL_WIDTH, CONTROL_HEIGHT,
-				KeyboardEvent.KeyPressed(input.input(), input.scancode, false)
+				KeyboardEvent.KeyPressed(input.keycode(), input.key(), false)
 			)
 		) {
 			return true
@@ -419,7 +420,7 @@ class StorageOverlayScreen : Screen(Component.literal("")) {
 				controlComponent,
 				measurements.controlX, measurements.controlY,
 				CONTROL_WIDTH, CONTROL_HEIGHT,
-				KeyboardEvent.KeyPressed(input.input(), input.scancode, true)
+				KeyboardEvent.KeyPressed(input.keycode(), input.key(), true)
 			)
 		) {
 			return true

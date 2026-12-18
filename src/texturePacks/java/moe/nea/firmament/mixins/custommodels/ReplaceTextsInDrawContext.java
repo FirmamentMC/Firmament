@@ -27,7 +27,7 @@ public class ReplaceTextsInDrawContext {
 		return CustomTextReplacements.replaceText(text);
 	}
 
-	@ModifyVariable(method = "textWithWordWrap(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/FormattedText;IIIIZ)V", at = @At("HEAD"), argsOnly = true)
+	@ModifyVariable(method = "textWithWordWrap(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/FormattedText;IIIIZ)I", at = @At("HEAD"), argsOnly = true)
 	private FormattedText replaceTextInDrawWrappedText(FormattedText stringVisitable) {
 		return stringVisitable instanceof Component text ? CustomTextReplacements.replaceText(text) : stringVisitable;
 	}

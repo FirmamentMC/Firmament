@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2023 Linnea Gräf <nea@nea.moe>
+# SPDX-FileCopyrightText: 2023 Linnea GrÃ¤f <nea@nea.moe>
 #
 # SPDX-License-Identifier: CC0-1.0
 
 [versions]
-minecraft = "26.1.2"
+minecraft = "26.3"
 
 # Update from https://maven.fabricmc.net/net/fabricmc/fabric-language-kotlin/
 fabric_kotlin = "1.13.12+kotlin.2.4.0"
@@ -13,28 +13,28 @@ kotlin = "2.4.0"
 kotlin_ksp = "2.3.9"
 
 # Update from https://linkie.shedaniel.dev/dependencies?loader=fabric
-fabric_loader = "0.19.3"
-fabric_api = "0.152.1+26.1.2"
+fabric_loader = "0.20.1"
+fabric_api = "0.168.0+26.3"
 architectury = "20.0.5"
-modmenu = "18.0.0-beta.1"
+modmenu = "21.0.3"
 # Update from https://maven.architectury.dev/me/shedaniel/RoughlyEnoughItems-fabric/ (but is typically late)
-rei = "26.1.819"
+rei = "26.3.824"
 reidev = "33d8900cd6621816680634fcbae2dd07f1cffbd3"
 
 # Update from https://maven.architectury.dev/dev/architectury/loom/dev.architectury.loom.gradle.plugin/
 loom = "1.13.457" # TODO: port back to architectury (and) 1.9.424
 
 # Update from https://modrinth.com/mod/sodium/versions?l=fabric
-sodium = "mc26.1.2-0.8.12-fabric"
+sodium = "mc26.3-0.9.4-fabric"
 
 # Update from https://modrinth.com/mod/freecam/versions?l=fabric
 freecammod = "1.4.0-rc.1"
 
 # Update from https://modrinth.com/mod/female-gender/versions?l=fabric
-femalegender = "5.0.0-Beta.4+26.1"
+femalegender = "5.0.0+mc26.3-fabric"
 
 # Update from https://modrinth.com/mod/iris/versions?l=fabric
-iris = "1.10.9+26.1-fabric"
+iris = "1.12.3+26.3-fabric"
 
 shadow = "9.4.1"
 
@@ -42,10 +42,10 @@ shadow = "9.4.1"
 notenoughanimations = "WQRZ7KyE"
 
 # Update from https://modrinth.com/mod/jade/versions?l=fabric
-jade = "26.1.6+fabric"
+jade = "26.3.5+fabric"
 
 # Update from https://modrinth.com/mod/no-chat-restrictions/versions?l=fabric
-noChatRestrictions = "Fabric-MC26.1-v1.1.0"
+noChatRestrictions = "Fabric-MC26.2-v1.2.0"
 
 devauth = "1.2.2"
 
@@ -61,7 +61,7 @@ mixinextras = "0.5.4"
 nealisp = "1.1.0"
 
 # Update from https://github.com/NotEnoughUpdates/MoulConfig/tags
-moulconfig = "4.6.0"
+moulconfig = "4.7.2"
 
 # Update from https://repo.nea.moe/#/releases/moe/nea/mc-auto-translations/moe.nea.mc-auto-translations.gradle.plugin
 mcAutoTranslations = "0.5.0"
@@ -75,7 +75,7 @@ manninghamMills = "2.4.1"
 
 # Update from https://docs.isxander.dev/yet-another-config-lib/installing-yacl
 # Nvm, they just don't update docs: https://modrinth.com/mod/yacl/versions?l=fabric
-yacl = "3.9.4+26.1-fabric"
+yacl = "3.9.12+26.3-fabric"
 
 # Update from https://maven.shedaniel.me/me/shedaniel/cloth/basic-math/
 basicMath = "0.6.1"
@@ -103,7 +103,7 @@ rei_dev_fabric = { module = "com.github.shedaniel.roughlyenoughitems:RoughlyEnou
 jspecify = { module = "org.jspecify:jspecify", version = "1.0.0" }
 jbAnnotations = { module = "org.jetbrains:annotations", version = "26.1.0" }
 
-moulconfig = { module = "org.notenoughupdates.moulconfig:modern-26.1", version.ref = "moulconfig" }
+moulconfig = { module = "org.notenoughupdates.moulconfig:modern-26.2", version.ref = "moulconfig" }
 repoparser = { module = "moe.nea:neurepoparser", version.ref = "neurepoparser" }
 mixinextras = { module = "io.github.llamalad7:mixinextras-fabric", version.ref = "mixinextras" }
 nealisp = { module = "moe.nea:nealisp", version.ref = "nealisp" }
@@ -137,5 +137,6 @@ kotlin_plugin_powerassert = { id = "org.jetbrains.kotlin.plugin.power-assert", v
 kotlin_plugin_ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin_ksp" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 #loom = { id = "dev.architectury.loom", version.ref = "loom" }
-loom = { id = "net.fabricmc.fabric-loom", version = "1.17.1" }
+loom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }
 mcAutoTranslations = { id = "moe.nea.mc-auto-translations", version.ref = "mcAutoTranslations" }
+

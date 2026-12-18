@@ -63,7 +63,7 @@ public abstract class MixinHandledScreen<T extends AbstractContainerMenu> {
 	}
 
 	@Inject(method = "slotClicked", at = @At("HEAD"), cancellable = true)
-	public void onMouseClickedSlot(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
+	public void onMouseClickedSlot(Slot slot, int slotId, MouseButtonEvent button, ContainerInput containerInput, CallbackInfo ci) {
 		if (slotId == -999 && getMenu() != null && containerInput == ContainerInput.PICKUP) { // -999 is code for "clicked outside the main window"
 			ItemStack cursorStack = getMenu().getCarried();
 			if (IsSlotProtectedEvent.shouldBlockInteraction(slot, ContainerInput.THROW, IsSlotProtectedEvent.MoveOrigin.INVENTORY_MOVE, cursorStack)) {
@@ -75,8 +75,8 @@ public abstract class MixinHandledScreen<T extends AbstractContainerMenu> {
 			ci.cancel();
 			return;
 		}
-		if (containerInput == ContainerInput.SWAP && 0 <= buttonNum && buttonNum < 9) {
-			if (IsSlotProtectedEvent.shouldBlockInteraction(new Slot(playerInventory, buttonNum, 0, 0), containerInput, IsSlotProtectedEvent.MoveOrigin.INVENTORY_MOVE)) {
+		if (containerInput == ContainerInput.SWAP && 0 <= button.button() && button.button() < 9) {
+			if (IsSlotProtectedEvent.shouldBlockInteraction(new Slot(playerInventory, button.button(), 0, 0), containerInput, IsSlotProtectedEvent.MoveOrigin.INVENTORY_MOVE)) {
 				ci.cancel();
 			}
 		}

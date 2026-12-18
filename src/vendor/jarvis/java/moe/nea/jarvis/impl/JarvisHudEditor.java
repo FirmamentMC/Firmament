@@ -9,7 +9,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.awt.*;
 import java.util.IdentityHashMap;
@@ -93,14 +93,14 @@ public class JarvisHudEditor extends Screen {
         var button = mouseButtonEvent.button();
         var mouseX = mouseButtonEvent.x();
         var mouseY = mouseButtonEvent.y();
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (button == InputConstants.MOUSE_BUTTON_LEFT) {
             if (grabbedHud != null)
                 return false;
             isScaling = false;
             tryGrabOverlay(mouseX, mouseY);
             return true;
         }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
             if (grabbedHud != null)
                 return false;
             isScaling = true;
@@ -119,8 +119,8 @@ public class JarvisHudEditor extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent mouseButtonEvent) {
-        if ((mouseButtonEvent.button() == GLFW.GLFW_MOUSE_BUTTON_LEFT && !isScaling)
-            || (mouseButtonEvent.button() == GLFW.GLFW_MOUSE_BUTTON_RIGHT && isScaling)) {
+        if ((mouseButtonEvent.button() == InputConstants.MOUSE_BUTTON_LEFT && !isScaling)
+            || (mouseButtonEvent.button() == InputConstants.MOUSE_BUTTON_RIGHT && isScaling)) {
             tryReleaseOverlay();
             return true;
         }
@@ -138,8 +138,7 @@ public class JarvisHudEditor extends Screen {
 
     @Override
     public void onClose() {
-        assert minecraft != null;
-        minecraft.setScreen(lastScreen);
+        minecraft.gui.setScreen(lastScreen);
         container.getAllPlugins().forEach(JarvisPlugin::onHudEditorClosed);
     }
 
