@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EntitySpawnReason
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.EntityTypes
 import net.minecraft.world.level.Level
+import moe.nea.firmament.mixins.accessor.AccessorEntity
 import moe.nea.firmament.util.ErrorUtil
 import moe.nea.firmament.util.MC
 import moe.nea.firmament.util.iterate
@@ -149,6 +150,12 @@ object EntityRenderer {
 		)
 	}
 
+	fun fixEntityId(entity: Entity, newId: Int = -1) {
+		if ((entity as AccessorEntity).rawId_Firmament == 0) {
+			entity.id = newId
+		}
+	}
+
 	fun renderEntity(
 		entity: LivingEntity,
 		renderContext: GuiGraphicsExtractor,
@@ -161,6 +168,7 @@ object EntityRenderer {
 		mouseY: Double,
 		entityScale: Double = (height - 10.0) / 2.0
 	) {
+		fixEntityId(entity)
 		var bottomOffset = 0.0
 		var currentEntity = entity
 		val maxSize = entity.iterate { it.firstPassenger as? LivingEntity }
